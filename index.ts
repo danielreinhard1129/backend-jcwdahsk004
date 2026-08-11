@@ -1,4 +1,10 @@
 import express from "express";
+import { Pool } from "pg";
+
+const db = new Pool({
+  connectionString:
+    "postgresql://neondb_owner:npg_TGvhIx89rFuQ@ep-noisy-glitter-az7thtev-pooler.c-3.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require",
+});
 
 const PORT = 8000;
 
@@ -17,8 +23,12 @@ app.get("/api", (req, res) => {
 });
 
 // get list users
-app.get("/users", (req, res) => {
-  res.status(200).send(users);
+app.get("/users", async (req, res) => {
+  const query = "select * from users";
+
+  const result = await db.query(query);
+
+  res.status(200).send(result.rows);
 });
 
 // get specific user
@@ -37,13 +47,10 @@ app.get("/users/:id", (req, res) => {
 });
 
 // create new user
-app.post("/users", (req, res) => {
-  const latestId = users[users.length - 1].id;
+app.post("/users", async (req, res) => {
+  const query = `insert into users (name) values ('${req.body.name}');`;
 
-  users.push({
-    id: latestId + 1,
-    name: req.body.name,
-  });
+  await db.query(query);
 
   res.status(200).send({ message: "add new user success" });
 });
