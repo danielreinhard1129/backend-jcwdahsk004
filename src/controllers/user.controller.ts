@@ -1,0 +1,22 @@
+import { Request, Response } from "express";
+import {
+  createUserService,
+  getUserService,
+  getUsersService,
+} from "../services/user.service";
+
+export const getUsersController = async (req: Request, res: Response) => {
+  const result = await getUsersService();
+  res.status(200).send(result);
+};
+
+export const getUserController = async (req: Request, res: Response) => {
+  const id = Number(req.params.id);
+  const result = await getUserService(id);
+  res.status(200).send(result);
+};
+
+export const createUserController = async (req: Request, res: Response) => {
+  const result = await createUserService(req.body.name);
+  res.status(200).send(result);
+};
