@@ -19,27 +19,28 @@ enum Role {
 }
 
 model User {
-  id         Int       @id @default(autoincrement())
+  id         Int      @id @default(autoincrement())
   name       String
-  email      String    @unique
+  email      String   @unique
   password   String
   profilePic String?
   role       Role
-  createdAt  DateTime  @default(now())
-  updatedAt  DateTime  @updatedAt
-  
-  addresses  Address[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  addresses Address[]
 
   @@map("users") // rename table di database
 }
 
 model Address {
-  id        Int      @id @default(autoincrement())
-  street    String
-  city      String
-  userId    Int
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id         Int      @id @default(autoincrement())
+  street     String
+  city       String
+  postalCode String
+  userId     Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id])
 
